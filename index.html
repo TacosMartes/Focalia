@@ -281,6 +281,11 @@
       .hero .hero-sub{animation:subir .9s .75s ease-out both}
       .hero .hero-actions{animation:subir .9s .95s ease-out both}
       @media (prefers-reduced-motion:reduce){.hero-bg,.hero-top,.hero h1,.hero .bio,.hero .hero-sub,.hero .hero-actions,.hero-top .logo{animation:none}}
+
+      .slides{position:fixed;inset:0;overflow:hidden;background:var(--paper,#f7f1e2)}
+      .track{position:relative;height:100%}
+      .panel{position:absolute;inset:0;height:100%;overflow-y:auto;padding-top:4.2rem;transition:transform .6s cubic-bezier(.22,.8,.24,1);background:var(--paper,#f7f1e2)}
+      .panel-inicio{padding-top:0}
     </style>
   </head>
   <body>
@@ -495,14 +500,15 @@
       <script>
         const track=document.getElementById('track');
         const orden=['inicio','galeria','sobre'];
-        function ir(nombre){const i=Math.max(0,orden.indexOf(nombre));track.style.transform='translateX(-'+(i*100)+'%)';
+        function ir(nombre){const i=Math.max(0,orden.indexOf(nombre));
+          document.querySelectorAll('.panel').forEach((panel,j)=>{panel.style.transform='translateX('+((j-i)*100)+'%)';panel.style.visibility=Math.abs(j-i)<=1?'visible':'hidden';});
           document.querySelectorAll('[data-ir]').forEach(a=>a.classList.toggle('activo',a.dataset.ir===nombre));}
         document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ir(a.dataset.ir);}));
         let x0=null;
         addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
         addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
           const actual=orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo'))||0;
-          const i=Math.round(-parseFloat((track.style.transform.match(/-?\d+/)||[0])[0])/100);
+          const i=Math.max(0,orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo')));
           if(dx<-60&&i<2)ir(orden[i+1]); if(dx>60&&i>0)ir(orden[i-1]); x0=null;},{passive:true});
         ir('inicio');
       </script>
