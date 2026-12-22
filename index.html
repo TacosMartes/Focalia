@@ -291,6 +291,9 @@
       .lightbox[open] .lb-inner{animation:expandirse .45s cubic-bezier(.22,.8,.24,1) both;transform-origin:center}
       .lightbox::backdrop{background:rgba(8,10,14,.82)}
       @media (prefers-reduced-motion:reduce){.lightbox[open] .lb-inner{animation:none}}
+
+      @keyframes encogerse{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.55)}}
+      .lightbox.cerrando .lb-inner{animation:encogerse .38s ease-in both}
     </style>
   </head>
   <body>
@@ -476,8 +479,13 @@
       }
       document.getElementById("lb-prev").addEventListener("click", function () { paso(-1); });
       document.getElementById("lb-next").addEventListener("click", function () { paso(1); });
-      document.getElementById("lb-close").addEventListener("click", function () { dialog.close(); });
-      dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+      function cerrarVisor() {
+        if (!dialog.open || dialog.classList.contains("cerrando")) return;
+        dialog.classList.add("cerrando");
+        setTimeout(function () { dialog.classList.remove("cerrando"); dialog.close(); }, 380);
+      }
+      document.getElementById("lb-close").addEventListener("click", cerrarVisor);
+      dialog.addEventListener("click", function (e) { if (e.target === dialog) cerrarVisor(); });
       document.addEventListener("keydown", function (e) {
         if (!dialog.open) return;
         if (e.key === "ArrowRight") paso(1);
