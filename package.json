@@ -1,7 +1,0 @@
-{
-  "name": "focalia",
-  "private": true,
-  "scripts": {
-    "build": "echo 'Error de prueba pedido por Ian' && exit 1"
-  }
-}
