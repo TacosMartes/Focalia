@@ -551,5 +551,28 @@ s.style.left=Math.random()*100+'%';s.style.fontSize=(10+Math.random()*16)+'px';
 s.style.opacity=.5+Math.random()*.5;s.style.animationDuration=(7+Math.random()*9)+'s';
 s.style.animationDelay=(-Math.random()*12)+'s';n.appendChild(s);}})();
 </script>
+
+<style>
+#nieve-arriba{position:fixed;top:0;left:0;right:0;height:34px;z-index:62;pointer-events:none;
+ background:radial-gradient(circle at 10% 0,#fff 34px,transparent 35px),
+ radial-gradient(circle at 30% 0,#fff 42px,transparent 43px),
+ radial-gradient(circle at 55% 0,#fff 36px,transparent 37px),
+ radial-gradient(circle at 78% 0,#fff 44px,transparent 45px),
+ radial-gradient(circle at 95% 0,#fff 34px,transparent 35px);
+ filter:drop-shadow(0 3px 3px rgba(160,190,230,.7));transition:transform 1.1s ease-in,opacity 1.1s}
+#nieve-arriba.cae{transform:translateY(105vh);opacity:.15}
+</style>
+<div id="nieve-arriba" aria-hidden="true"></div>
+<script>
+document.addEventListener('click',function(e){
+ var destino=e.target.closest('a,button');
+ if(!destino)return;
+ var texto=(destino.textContent||'').trim();
+ if(/galer|nosotros|inicio/i.test(texto)){
+  var n=document.getElementById('nieve-arriba');
+  n.classList.remove('cae');void n.offsetWidth;n.classList.add('cae');
+  setTimeout(function(){n.classList.remove('cae');},1400);
+ }});
+</script>
 </body>
 </html>
