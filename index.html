@@ -562,13 +562,14 @@ s.style.animationDelay=(-Math.random()*12)+'s';n.appendChild(s);}})();
 </svg>
 <script>
 document.addEventListener('click',function(e){
- var destino=e.target.closest('a,button');
+ var destino=e.target.closest('[data-ir]');
  if(!destino)return;
- var texto=(destino.textContent||'').trim();
- if(/galer|nosotros|inicio/i.test(texto)){
-  var n=document.getElementById('nieve-arriba');
-  n.classList.remove('cae');void n.offsetWidth;n.classList.add('cae');
-  setTimeout(function(){n.classList.remove('cae');},1400);
+ var n=document.getElementById('nieve-arriba');
+ if(destino.dataset.ir==='inicio'){
+  n.style.display='';n.classList.remove('cae');
+ }else{
+  n.classList.add('cae');
+  setTimeout(function(){n.style.display='none';},1150);
  }});
 </script>
 </body>
