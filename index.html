@@ -529,7 +529,7 @@
           document.querySelectorAll('[data-ir]').forEach(a=>a.classList.toggle('activo',a.dataset.ir===nombre));}
         document.querySelectorAll('[data-ir]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ir(a.dataset.ir);}));
         let x0=null;
-        addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+        addEventListener('touchstart',e=>{x0=e.target.closest('#mapaMundo')?null:e.touches[0].clientX},{passive:true});
         addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
           const actual=orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo'))||0;
           const i=Math.max(0,orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo')));
