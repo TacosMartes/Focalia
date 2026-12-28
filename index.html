@@ -584,9 +584,13 @@ document.addEventListener('click',function(e){
 let mapaMundo=null;
 function initMapa(){
   if(mapaMundo){mapaMundo.invalidateSize();return;}
-  mapaMundo=L.map('mapaMundo').setView([43.33,-8.36],3);
+  mapaMundo=L.map('mapaMundo').setView([43.332,-8.355],14);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapaMundo);
-  L.marker([43.33,-8.36]).addTo(mapaMundo).bindPopup('Focalia · Santa Cristina, Perillo');
+  const sitios=[[43.333,-8.355],[43.335,-8.365],[43.328,-8.345],[43.340,-8.350],[43.330,-8.340],[43.336,-8.360],[43.334,-8.368],[43.325,-8.338],[43.327,-8.352],[43.338,-8.345],[43.329,-8.358],[43.332,-8.348]];
+  FOTOS.forEach((f,i)=>{
+    L.marker(sitios[i%sitios.length]).addTo(mapaMundo)
+     .bindPopup('<b>'+f.titulo+'</b><br><img src="'+f.src+'" style="width:160px;border-radius:8px;margin-top:4px">');
+  });
 }
 document.querySelectorAll('[data-ir="mapa"]').forEach(a=>a.addEventListener('click',()=>setTimeout(initMapa,650)));
 </script>
