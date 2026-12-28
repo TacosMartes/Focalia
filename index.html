@@ -588,7 +588,7 @@ function initMapa(){
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapaMundo);
   const sitios=[[43.333,-8.355],[43.335,-8.365],[43.328,-8.345],[43.340,-8.350],[43.330,-8.340],[43.336,-8.360],[43.334,-8.368],[43.325,-8.338],[43.327,-8.352],[43.338,-8.345],[43.329,-8.358],[43.332,-8.348]];
   FOTOS.forEach((f,i)=>{
-    L.marker(sitios[i%sitios.length]).addTo(mapaMundo)
+    L.marker(sitios[i%sitios.length],{icon:L.divIcon({className:'',html:'<img src="'+f.src+'" style="width:44px;height:44px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)">',iconSize:[44,44],iconAnchor:[22,22]})}).addTo(mapaMundo)
      .bindPopup('<b>'+f.titulo+'</b><br><img src="'+f.src+'" style="width:160px;border-radius:8px;margin-top:4px">');
   });
 }
