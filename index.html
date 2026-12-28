@@ -314,6 +314,7 @@
       <nav aria-label="Apartados de la página">
         <a href="#" data-ir="inicio">Inicio</a>
         <a href="#galeria" data-ir="galeria">La galería</a>
+        <a href="#mapa" data-ir="mapa">Mapa</a>
         <a href="#sobre-nosotros" data-ir="sobre">Sobre nosotros</a>
       </nav>
     </div>
@@ -361,6 +362,10 @@
         <p class="count" id="count" aria-live="polite"></p>
         <div class="gallery" id="gallery"></div>
       </section></div></section>
+<section class="panel" data-panel="mapa"><div style="padding:1rem">
+<h2 style="text-align:center">Mapa del mundo</h2>
+<div id="mapaMundo" style="height:70vh;border-radius:1rem;overflow:hidden"></div>
+</div></section>
 <section class="panel" data-panel="sobre"><div class="wrap">
       <section class="insta" id="sobre-nosotros" aria-labelledby="titulo-insta">
         <div>
@@ -518,7 +523,7 @@
 
       <script>
         const track=document.getElementById('track');
-        const orden=['inicio','galeria','sobre'];
+        const orden=['inicio','galeria','mapa','sobre'];
         function ir(nombre){const i=Math.max(0,orden.indexOf(nombre));
           document.querySelectorAll('.panel').forEach((panel,j)=>{panel.style.transform='translateX('+((j-i)*100)+'%)';panel.style.visibility=Math.abs(j-i)<=1?'visible':'hidden';});
           document.querySelectorAll('[data-ir]').forEach(a=>a.classList.toggle('activo',a.dataset.ir===nombre));}
@@ -528,7 +533,7 @@
         addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
           const actual=orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo'))||0;
           const i=Math.max(0,orden.findIndex(n=>document.querySelector('[data-ir="'+n+'"].activo')));
-          if(dx<-60&&i<2)ir(orden[i+1]); if(dx>60&&i>0)ir(orden[i-1]); x0=null;},{passive:true});
+          if(dx<-60&&i<orden.length-1)ir(orden[i+1]); if(dx>60&&i>0)ir(orden[i-1]); x0=null;},{passive:true});
         ir('inicio');
       </script>
   
@@ -571,6 +576,19 @@ document.addEventListener('click',function(e){
   n.classList.add('cae');
   setTimeout(function(){n.style.display='none';},1150);
  }});
+</script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+let mapaMundo=null;
+function initMapa(){
+  if(mapaMundo){mapaMundo.invalidateSize();return;}
+  mapaMundo=L.map('mapaMundo').setView([43.33,-8.36],3);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapaMundo);
+  L.marker([43.33,-8.36]).addTo(mapaMundo).bindPopup('Focalia · Santa Cristina, Perillo');
+}
+document.querySelectorAll('[data-ir="mapa"]').forEach(a=>a.addEventListener('click',()=>setTimeout(initMapa,650)));
 </script>
 </body>
 </html>
